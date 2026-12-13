@@ -11,6 +11,8 @@ FocusFlow is an open-source Windows desktop application that automatically trans
 🌐 **Website:** [focusflow.demosnap.tech](https://focusflow.demosnap.tech/)  
 📦 **Downloads & Releases:** [GitHub Releases](https://github.com/UmarAlMukhtar/FocusFlow/releases)
 
+Maintained by [Umar Al Mukhtar Ibrahimkutty](https://umaralmukhtar.dev/).
+
 ---
 
 ## Overview
