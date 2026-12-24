@@ -1,263 +1,135 @@
+<div align="center">
+
+<img src="FocusFlow/src-tauri/icons/icon.png" width="84" alt="">
+
 # FocusFlow
 
-### Screen recording that edits itself
+**Screen recording that edits itself**
 
-[![Release](https://img.shields.io/github/v/release/UmarAlMukhtar/FocusFlow?color=blue)](https://github.com/UmarAlMukhtar/FocusFlow/releases)
-[![License](https://img.shields.io/github/license/UmarAlMukhtar/FocusFlow?color=green)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows-blue)](https://github.com/UmarAlMukhtar/FocusFlow)
+[![Release](https://img.shields.io/github/v/release/UmarAlMukhtar/FocusFlow?color=111111)](https://github.com/UmarAlMukhtar/FocusFlow/releases)
+[![Downloads](https://img.shields.io/github/downloads/UmarAlMukhtar/FocusFlow/total?color=111111)](https://github.com/UmarAlMukhtar/FocusFlow/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows-111111)](#install)
+[![License](https://img.shields.io/github/license/UmarAlMukhtar/FocusFlow?color=111111)](LICENSE)
 
-FocusFlow is an open-source Windows desktop application that automatically transforms raw screen recordings into polished, professional tutorial and demo videos. By tracking user interactions (clicks and drags) and applying intelligent, smooth camera movements, FocusFlow edits your videos automatically.
+[Website](https://focusflow.demosnap.tech/) | [Download](https://github.com/UmarAlMukhtar/FocusFlow/releases) | [Demo video](https://youtu.be/NfqgOWDMl8A) | [Slides](https://gamma.app/docs/Turn-Raw-Recordings-Into-Polished-Tutorials-Automatically-qjdjzxy1zv4jb4f) | [Roadmap](docs/ROADMAP.md)
 
-🌐 **Website:** [focusflow.demosnap.tech](https://focusflow.demosnap.tech/)  
-📦 **Downloads & Releases:** [GitHub Releases](https://github.com/UmarAlMukhtar/FocusFlow/releases)
+![A recording that FocusFlow zoomed and panned by itself](docs/gifs/demo.gif)
 
-Maintained by [Umar Al Mukhtar Ibrahimkutty](https://umaralmukhtar.dev/).
+</div>
 
----
+FocusFlow records your screen on Windows, remembers where you click and drag, and turns that into zooms, pans and click ripples when you export. You get a finished tutorial or demo as an MP4 without opening a video editor. Everything happens on your computer, there is no account and no upload.
 
-## Overview
+## Install
 
-Creating high-quality tutorials, product demos, or documentation videos usually requires hours of tedious post-production: trimming, panning, zooming in on clicks, and inserting cursor highlights. FocusFlow automates this entire pipeline.
+1. Download the `.msi` from the [releases](https://github.com/UmarAlMukhtar/FocusFlow/releases).
+2. Run it and open FocusFlow from the Start menu.
 
-As you record your screen, window, or a custom region, FocusFlow runs a lightweight hook in the background to capture your cursor coordinates, clicks, and drag events. When you stop recording, it compiles these interactions into a clean editing timeline. During the export process, FocusFlow uses a highly optimized FFmpeg pipeline to apply smooth, organic zoom-ins, natural pans, and clear click ripple indicators, producing a finished product that looks like it was edited by a pro.
-
----
-
-## Problem Statement
-
-Producing polished software walkthroughs is a major bottleneck for creators, developers, and founders. After recording raw screen captures, they must manually:
-
-* Cut out long pauses or transition times.
-* Manually zoom in on small buttons and key input fields so viewers can follow along.
-* Hand-animate camera pans to follow the cursor.
-* Superimpose click indicators or cursor highlights to make interactions obvious.
-
-Existing automated solutions are typically:
-* Expensive, subscription-based closed-source products.
-* Tied to proprietary cloud platforms.
-* Inflexible or bloated with unnecessary features.
-* Unsupported on local machines without an internet connection.
-
----
-
-## Solution
-
-FocusFlow provides a local, lightweight, and completely free open-source solution that runs entirely on your machine.
-
-1. **Record**: Capture your desktop screen, a specific application window, or a selected region.
-2. **Track**: Capture mouse clicks, coordinates, and drags silently in the background.
-3. **Analyze**: Automatically resolve and structure the interaction data into a non-overlapping timeline.
-4. **Render**: Apply mathematical easing (cosine curves) for smooth camera pans and zooms, and draw visual click ripples.
-5. **Export**: Produce a high-quality, production-ready MP4 video in seconds.
-
----
-
-## Features
-
-* **Multiple Recording Modes**: Capture the full screen, a custom-drawn region, or a selected application window.
-* **Smart Click & Drag Tracking**: Log click coordinates, timestamps, and drag paths.
-* **Window-Scoped Click Filtering**: Clicks outside the active recording window are automatically ignored when in Window Recording mode.
-* **Window-Relative Tracking**: Stores clicks relative to the target window so that alignment remains perfect even if the window is moved.
-* **Automatic Easing & Zoom**: Generates smooth zoom and pan keyframes using ease-in-out (cosine) interpolation.
-* **Visual Click Ripple Indicators**: Automatically overlays clean ripple indicators at click positions.
-* **Intelligent Timeline Optimization**: Merges nearby clicks and drag segments (within 300ms) to ensure continuous, natural camera flow.
-* **Bundled FFmpeg Sidecar**: No external dependencies or complicated command-line setups required.
-* **Windows File Explorer Integration**: Quick links to open your recordings and exports directories directly.
-* **Modern dark UI**: Clean, native-feeling desktop experience built with React and Tailwind CSS.
-* **Global Hotkeys**: Control recordings instantly using keyboard shortcuts:
-  * `Ctrl + Shift + R`: Start Recording
-  * `Ctrl + Shift + S`: Stop Recording
-
----
-
-## Screenshots
-
-### Main Dashboard
-![Main UI](docs/screenshots/main-ui.png)
-
-### Active Recording State
-![Recording State](docs/screenshots/recording-state.png)
-
-### Export & Render Progress
-![Export State](docs/screenshots/export-state.png)
-
-### Rendered Output Sample
-![Edited Output](docs/screenshots/edited-video.png)
-
----
-
-## Demo
-
-* **Pitch Deck:** [View FocusFlow Slide Deck](https://gamma.app/docs/Turn-Raw-Recordings-Into-Polished-Tutorials-Automatically-qjdjzxy1zv4jb4f)
-* **Demo Video:** [Watch on YouTube](https://youtu.be/NfqgOWDMl8A)
-* **Interactive Demo:** Check out the interactive gif below showing the auto-zoom output:
-
-![Demo Gif](docs/gifs/demo.gif)
-
----
-
-## Installation
-
-FocusFlow is distributed as a native Windows application.
-
-1. Head over to the [GitHub Releases Page](https://github.com/UmarAlMukhtar/FocusFlow/releases).
-2. Download the latest `.msi` installer for your system (e.g., `FocusFlow_0.1.1_x64_en-US.msi`).
-3. Run the installer and follow the on-screen instructions.
-4. Launch FocusFlow from your Start Menu.
+FFmpeg is included, you don't have to set it up.
 
 > [!NOTE]
-> FocusFlow bundles the required FFmpeg binary as a Tauri sidecar. No separate installation of FFmpeg is required.
+> The installer is not code-signed yet, so Microsoft Defender SmartScreen may warn you. You can read the source code here first. If you trust the release, choose **More info**, then **Run anyway**.
 
-### Windows SmartScreen notice
+## Use it
 
-FocusFlow is a new open-source Windows application. Microsoft Defender SmartScreen may display a warning because the installer is not yet code-signed and has not built download reputation. You can inspect the source code in this repository before installing. If you trust the release, select **More info → Run anyway** to continue.
+<img height="54" src="https://art.maximjsx.com/api/keys?keys=ctrl%2Bshift%2Br&look=dark&height=64" alt="Ctrl + Shift + R"> starts a recording, <img height="54" src="https://art.maximjsx.com/api/keys?keys=ctrl%2Bshift%2Bs&look=dark&height=64" alt="Ctrl + Shift + S"> stops it.
 
----
+1. Choose what to record: the screen, a region you draw, or one window.
+2. Press **Record**. A countdown runs from 3, then the recording starts.
+3. Click and drag through your workflow as usual.
+4. Stop, then press **Export**. The result is `edited.mp4` in the folder of that session.
 
-## Usage
+| Record | Export |
+|---|---|
+| ![Recording in progress](docs/screenshots/recording-state.png) | ![Export with its progress](docs/screenshots/export-state.png) |
+| **Start screen** | **Files of a session** |
+| ![FocusFlow start screen](docs/screenshots/main-ui.png) | ![Session folder with the clicks, the timeline and both videos](docs/screenshots/edited-video.png) |
 
-1. **Select Recording Mode**:
-   * **Screen**: Records your entire primary monitor.
-   * **Region**: Allows you to draw a custom bounding box on your screen.
-   * **Window**: Lets you select a specific open application window to capture.
-2. **Start Recording**: Click the "Record" button or press `Ctrl + Shift + R`. A 3-second countdown will initiate before recording begins.
-3. **Perform Actions**: Click, drag, and navigate through your workflow as normal. 
-   * *If recording a window, dragging or moving the window is supported; clicks will automatically map to the window's coordinates.*
-4. **Stop Recording**: Click the "Stop" button in the overlay or press `Ctrl + Shift + S`.
-5. **Review and Export**: FocusFlow will list your recorded session. Click "Export" to compile the timeline, apply zoom/pan easing, render click indicators, and save the final `edited.mp4` video.
+| Mode | Records | Good for |
+|---|---|---|
+| Screen | The whole primary monitor | Work across several apps |
+| Region | A rectangle you draw | Leaving out toolbars or private parts of the screen |
+| Window | One app window, even while you move it | Demos of a single app, clicks outside it are ignored |
 
----
+## How a recording becomes a video
 
-## Tech Stack
+```mermaid
+flowchart LR
+    R["Recording"] --> V["screen.mp4"]
+    R --> C["clicks.json<br/>drags.json"]
+    C -->|"actions within 300 ms are merged"| T["timeline.json"]
+    T --> F["FFmpeg filters<br/>zoom, pan, ripples"]
+    V --> F
+    F --> E["edited.mp4"]
+```
 
-* **Frontend Framework**: React, TypeScript, Tailwind CSS, Vite
-* **Backend Core**: Rust, Tauri v2
-* **Recording Engines**:
-  * Screen and Region Recording: FFmpeg Sidecar
-  * Window Recording: Native Windows Graphics Capture API via `windows-capture`
-* **Interaction Hooks**: Windows API (via Rust `user32` crate) for global mouse hook and window-level target resolution.
-* **Export & Processing Engine**: FFmpeg Sidecar (custom `filter_complex` script generation).
+The camera zooms in 2.3x by default and eases in and out of every move. Zoom strength and the speed of zooms and pans can be changed in the settings.
 
----
+<details>
+<summary>What the export does step by step</summary>
 
-## Architecture Overview
+1. Camera positions are calculated from `timeline.json` with ease-in-out cosine curves, including the zoom level and the x and y offsets.
+2. A filter script for FFmpeg is written: `trim` and `setpts` for the segments, `zoompan` for the camera, and drawing filters for the click ripples.
+3. The bundled FFmpeg runs that script and reports its progress to the app. `edited.mp4` only appears once it is complete.
 
-FocusFlow utilizes a decoupled frontend/backend architecture where the React frontend drives the user experience and Tauri (Rust) orchestrates low-level capture, file processing, and command line tools.
+</details>
+
+<details>
+<summary>Architecture</summary>
 
 ```mermaid
 flowchart TD
-    subgraph Frontend [React Frontend]
-        UI[React UI] -->|IPC Invokes| Cmds[Tauri Commands]
-        Events[Tauri Event Listener] -->|State Updates| UI
+    subgraph Frontend [React frontend]
+        UI[React UI] -->|IPC invokes| Cmds[Tauri commands]
+        Events[Tauri event listener] -->|State updates| UI
     end
 
-    subgraph Backend [Tauri Rust Backend]
-        Cmds --> StateMachine[Recorder State Machine]
-        StateMachine --> RecService[Recorder Service]
-        
-        RecService --> CaptureScreen[FFmpeg Screen Capture]
+    subgraph Backend [Tauri Rust backend]
+        Cmds --> StateMachine[Recorder state machine]
+        StateMachine --> RecService[Recorder service]
+        RecService --> CaptureScreen[FFmpeg screen capture]
         RecService --> CaptureWin[windows-capture API]
-        RecService --> ClickHook[Global Mouse Hook]
-        
-        ClickHook --> JSONStore[clicks.json & drags.json]
+        RecService --> ClickHook[Global mouse hook]
+        ClickHook --> JSONStore[clicks.json and drags.json]
         CaptureScreen & CaptureWin --> VideoStore[screen.mp4]
-        
-        JSONStore --> TimelineGen[Timeline Compiler]
+        JSONStore --> TimelineGen[Timeline compiler]
         TimelineGen --> TimelineJSON[timeline.json]
-        
-        TimelineJSON & VideoStore --> ExportService[Export Service]
-        ExportService --> FFmpegScript[FFmpeg Filter Compiler]
-        FFmpegScript -->|FFmpeg Executable| MP4[edited.mp4]
-        ExportService -->|Progress Events| Events
+        TimelineJSON & VideoStore --> ExportService[Export service]
+        ExportService --> FFmpegScript[FFmpeg filter compiler]
+        FFmpegScript -->|FFmpeg executable| MP4[edited.mp4]
+        ExportService -->|Progress events| Events
     end
-    
-    classDef frontend fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#fff;
-    classDef backend fill:#1e1b4b,stroke:#6366f1,stroke-width:2px,color:#fff;
-    class UI,Cmds,Events frontend;
-    class StateMachine,RecService,CaptureScreen,CaptureWin,ClickHook,JSONStore,VideoStore,TimelineGen,TimelineJSON,ExportService,FFmpegScript,MP4 backend;
 ```
 
----
+The frontend is React, TypeScript, Tailwind CSS and Vite, the backend Rust with Tauri v2. Screen and region recording use FFmpeg, window recording uses the Windows Graphics Capture API through `windows-capture`. Mouse events come from a global Windows hook. More in [docs/architecture.md](docs/architecture.md).
 
-## Recording Modes
+</details>
 
-FocusFlow supports three specialized recording backends depending on your focus:
+## Limits
 
-1. **Screen Recording**: Captures the full primary monitor. Best for desktop-wide workflows and multi-app walkthroughs.
-2. **Region Recording**: Records a specified desktop rectangle. Ideal for cropping out sensitive UI details or system toolbars.
-3. **Window Recording**: Uses the high-performance Windows Graphics Capture API (`windows-capture`). Only records the target application window.
-   * Clicks outside the window boundary are automatically ignored.
-   * Mouse coordinates are normalized to the window coordinate space, keeping clicks perfectly aligned even if the target window is moved.
+- Version 0.1.1 records no sound. Microphone recording is finished in this repository and planned for 0.2.0, system audio for 0.3.0.
+- If you make a window larger while recording it, the new area may stay black.
+- The timeline can't be edited by hand yet.
+- Windows only, there is no macOS or Linux version.
 
----
-
-## Export Pipeline Explanation
-
-When an export is triggered, FocusFlow runs a highly optimized multi-stage processing pipeline:
-
-```text
-[screen.mp4] + [timeline.json]
-       │
-       ▼
-1. Keyframe Compiler ───────► Interpolates camera positions using ease-in-out cosine curves.
-       │                      Computes zoom levels (default 2.3x) and target x/y offsets.
-       ▼
-2. FFmpeg Filter Generator ─► Compiles a custom filter script containing:
-       │                      • trim & setpts filters (segments)
-       │                      • zoompan filters (d=1, avoiding frame multiplication)
-       │                      • drawbox/drawgrid overlay filters (click indicators)
-       ▼
-3. Sidecar Execution ───────► Spawns the FFmpeg sidecar with the filter script.
-       │                      Monitors stdout/stderr to stream progress back to Tauri.
-       ▼
-[edited.mp4] ───────────────► Final output video is written atomically.
-```
-
----
-
-## Known Limitations
-
-* **Window Resizing**: Resizing a window during recording is not fully supported. If a window is expanded during capture, newly exposed regions may appear black.
-* **Audio Capture**: FocusFlow does not record microphone or system audio in version v0.1.1. Audio tracks must be added post-export.
-* **Manual Timeline Editing**: The timeline is fully automated based on click timings. A manual editor interface is planned for a future release.
-* **Windows-First**: The application relies heavily on native Windows capture libraries (`windows-capture`) and Windows user32 APIs for global mouse hooks. macOS and Linux support are currently not available.
-
----
-
-## Roadmap
-
-See the detailed [ROADMAP.md](docs/ROADMAP.md) for full release plans.
-
-* **v0.2.0**: Microphone recording and audio device selection.
-* **v0.3.0**: System audio recording and multi-track audio mixing.
-* **v0.4.0**: Interactive timeline editor UI.
-* **v0.5.0**: Custom cursor styles, text annotations, and export quality presets.
-* **Future**: Cross-platform support (macOS/Linux), AI-assisted video editing, and direct cloud sharing.
-
----
+Everything that is planned is in the [roadmap](docs/ROADMAP.md).
 
 ## Contributing
 
-We welcome contributions of all levels! Please read our [CONTRIBUTING.md](CONTRIBUTING.md) to learn how to:
-* Set up your local development environment.
-* Work with the Rust backend and React frontend.
-* Write clean commits and verify your changes.
-* Open bug reports and feature requests.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers the setup, the code style and what to test, [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) the prerequisites and build commands.
 
-Development prerequisites, local setup, and build commands are documented in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
-
-## Release Checklist
+<details>
+<summary>Release checklist for maintainers</summary>
 
 - [ ] Run `cargo check` from `FocusFlow/src-tauri/`.
 - [ ] Run `cargo build` from `FocusFlow/src-tauri/`.
 - [ ] Run `pnpm run build` from `FocusFlow/`.
 - [ ] Run `pnpm tauri build` from `FocusFlow/`.
-- [ ] Manually record and export a session with the microphone ON.
-- [ ] Manually record and export a session with the microphone OFF.
+- [ ] Record and export a session with the microphone on.
+- [ ] Record and export a session with the microphone off.
 - [ ] Generate and publish a SHA256 checksum for the MSI installer.
 
----
+</details>
 
-## License
-
-FocusFlow is released under the [MIT License](LICENSE).
+<div align="center">
+<sub><a href="LICENSE">MIT</a> | Maintained by <a href="https://umaralmukhtar.dev/">Umar Al Mukhtar Ibrahimkutty</a></sub>
+</div>
